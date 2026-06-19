@@ -7,6 +7,10 @@ from django.views import generic
 from django.http import Http404
 
 # ... (other view classes/functions if they were in the lab)
+def index(request): return HttpResponse("Index")
+def login(request): return HttpResponse("Login")
+def logout(request): return HttpResponse("Logout")
+def registration(request): return HttpResponse("Registration")
 
 def submit(request, course_id):
     course = get_object_or_404(Course, pk=course_id)

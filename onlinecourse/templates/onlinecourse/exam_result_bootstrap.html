@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <meta charset="UTF-8">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card shadow-lg p-5">
+            <h1 class="text-success font-weight-bold">Congratulations!</h1>
+            <h3 class="mt-3">You have completed the exam for {{ course.name }}</h3>
+            <div class="alert alert-info mt-4">
+                <h4>Your Score: {{ score }} / 100</h4>
+                <p>Correct Answers: {{ correct_answers }} / {{ total_questions }}</p>
+            </div>
+            
+            <h4 class="mt-5">Exam Results:</h4>
+            {% for question in course.question_set.all %}
+                <div class="card mt-3">
+                    <div class="card-header font-weight-bold">
+                        {{ question.question_text }}
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            {% for choice in question.choice_set.all %}
+                                <li>
+                                    {% if choice in submission.choices.all %}
+                                        <strong>[Selected]</strong> 
+                                    {% endif %}
+                                    {{ choice.choice_text }}
+                                    {% if choice.is_correct %}
+                                        <span class="badge badge-success">Correct</span>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
